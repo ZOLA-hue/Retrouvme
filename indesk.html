@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetrouvMe - Porte-clés connecté avec QR code - Ne perdez plus jamais vos clés</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables de couleurs */
+        :root {
+            --rouge: #e74c3c;
+            --blanc: #ffffff;
+            --noir: #2c3e50;
+            --gris: #7f8c8d;
+            --jaune: #f1c40f;
+            --bleu: #3498db;
+            --gris-clair: #f8f9fa;
+            --vert: #2ecc71;
+            --ombres: rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--noir);
+            background-color: var(--gris-clair);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--blanc);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--bleu);
+            font-size: 2rem;
+        }
+        
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--noir);
+        }
+        
+        .logo-text span {
+            color: var(--rouge);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--noir);
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--bleu);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--bleu);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--noir);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(41, 128, 185, 0.1) 100%);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .hero-container {
+            display: flex;
+            align-items: center;
+            min-height: 85vh;
+        }
+        
+        .hero-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            position: relative;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: var(--noir);
+        }
+        
+        .hero h1 span {
+            color: var(--bleu);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--gris);
+            max-width: 600px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--rouge);
+            color: var(--blanc);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: var(--bleu);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--bleu);
+            border: 2px solid var(--bleu);
+            box-shadow: none;
+            margin-left: 15px;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--bleu);
+            color: var(--blanc);
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: var(--transition);
+        }
+        
+        .hero-image img:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+        
+        /* Fonctionnement */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--noir);
+            display: inline-block;
+            position: relative;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--bleu);
+            border-radius: 2px;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 280px;
+            background-color: var(--blanc);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--bleu);
+            color: var(--blanc);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .step-icon {
+            font-size: 3.5rem;
+            color: var(--bleu);
+            margin-bottom: 25px;
+        }
+        
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--noir);
+        }
+        
+        /* Couleurs */
+        .couleurs {
+            background-color: var(--blanc);
+        }
+        
+        .couleurs-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .couleur-card {
+            width: 180px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .couleur-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .couleur-visuel {
+            width: 150px;
+            height: 150px;
+            border-radius: 20px;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .couleur-card:hover .couleur-visuel {
+            transform: scale(1.05);
+        }
+        
+        .couleur-rouge { background-color: #ffebee; }
+        .couleur-blanc { background-color: #f5f5f5; }
+        .couleur-noir { background-color: #424242; }
+        .couleur-gris { background-color: #f5f5f5; }
+        .couleur-jaune { background-color: #fffde7; }
+        .couleur-bleu { background-color: #e3f2fd; }
+        
+        .couleur-nom {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        /* Produit */
+        .produit-details {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 60px;
+        }
+        
+        .produit-image {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .produit-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .produit-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--rouge);
+            color: var(--blanc);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .produit-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .produit-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--noir);
+        }
+        
+        .produit-info > p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--gris);
+        }
+        
+        .prix {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .prix-actuel {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--rouge);
+            margin-right: 15px;
+        }
+        
+        .features {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+        
+        .features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .features li i {
+            color: var(--vert);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        
+        /* QR Code Demo */
+        .qr-demo {
+            background-color: var(--blanc);
+            border-radius: 20px;
+            padding: 50px;
+            margin-top: 60px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        
+        .qr-demo h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--noir);
+        }
+        
+        .qr-demo p {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            color: var(--gris);
+        }
+        
+        .qr-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+        
+        .qr-code {
+            width: 250px;
+            height: 250px;
+            background-color: var(--blanc);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 15px solid var(--blanc);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .qr-code::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(45deg, transparent 49%, #000 49%, #000 51%, transparent 51%),
+                linear-gradient(-45deg, transparent 49%, #000 49%, #000 51%, transparent 51%);
+            background-size: 30px 30px;
+            opacity: 0.05;
+        }
+        
+        .qr-logo {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: var(--bleu);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanc);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .qr-text {
+            max-width: 400px;
+            text-align: left;
+        }
+        
+        .qr-text h4 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--noir);
+        }
+        
+        .qr-text ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .qr-text ul li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .qr-text ul li i {
+            color: var(--bleu);
+            margin-right: 10px;
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, var(--bleu) 0%, #2980b9 100%);
+            color: var(--blanc);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .prix-cta {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 30px 0;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--noir);
+            color: var(--blanc);
+            padding-top: 70px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--blanc);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--bleu);
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--blanc);
+        }
+        
+        .footer-logo span {
+            color: var(--rouge);
+        }
+        
+        .footer-col p {
+            margin-bottom: 20px;
+            color: #b0b0b0;
+            max-width: 300px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--blanc);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--bleu);
+            transform: translateY(-5px);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-col ul li a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--bleu);
+            padding-left: 5px;
+        }
+        
+        .footer-col ul li a i {
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 25px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b0b0;
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 0;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 20px;
+            }
+            
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 0 15px 10px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 25px;
+                right: 20px;
+            }
+            
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 0;
+            }
+            
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 50px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .couleur-card {
+                width: 160px;
+            }
+            
+            .produit-details {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .qr-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .qr-text {
+                text-align: center;
+            }
+            
+            .cta h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .couleur-card {
+                width: 140px;
+            }
+            
+            .couleur-visuel {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .prix-actuel {
+                font-size: 2.5rem;
+            }
+            
+            .prix-cta {
+                font-size: 2.8rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-key"></i>
+                </div>
+                <div class="logo-text">Retrouv<span>Me</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#fonctionnement">Fonctionnement</a></li>
+                    <li><a href="#couleurs">Couleurs</a></li>
+                    <li><a href="#produit">Produit</a></li>
+                    <li><a href="#acheter">Acheter</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero section-padding" id="accueil">
+        <div class="container hero-container">
+            <div class="hero-content animate">
+                <h1>Ne perdez plus jamais vos clés avec <span>RetrouvMe</span></h1>
+                <p>Le porte-clés innovant avec QR code qui permet à quiconque de vous contacter directement s'il trouve vos objets perdus. Simple, efficace et discret.</p>
+                <div class="hero-buttons">
+                    <a href="#acheter" class="btn">Acheter maintenant - 99 DH</a>
+                    <a href="#fonctionnement" class="btn btn-secondary">Découvrir comment ça marche</a>
+                </div>
+            </div>
+            <div class="hero-image animate delay-1">
+                <img src="https://images.unsplash.com/photo-1586105251261-72a756497a11?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Porte-clés RetrouvMe avec QR code">
+            </div>
+        </div>
+    </section>
+
+    <!-- Fonctionnement -->
+    <section class="section-padding" id="fonctionnement">
+        <div class="container">
+            <div class="section-title animate">
+                <h2>Comment ça fonctionne ?</h2>
+            </div>
+            <div class="steps">
+                <div class="step animate delay-1">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-sticky-note"></i>
+                    </div>
+                    <h3>Collez RetrouvMe</h3>
+                    <p>Fixez votre porte-clés RetrouvMe sur vos clés, téléphone, sac, ordinateur portable ou tout autre objet important. La surface adhésive est puissante et durable.</p>
+                </div>
+                <div class="step animate delay-2">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3>QR code unique</h3>
+                    <p>Chaque RetrouvMe possède un QR code unique et personnel, lié à votre numéro de téléphone. Aucune application requise pour le scanner.</p>
+                </div>
+                <div class="step animate delay-3">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Retrouvez vos objets</h3>
+                    <p>Si quelqu'un trouve votre objet perdu, il scanne simplement le QR code avec son smartphone, et son téléphone compose automatiquement votre numéro.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Couleurs -->
+    <section class="couleurs section-padding" id="couleurs">
+        <div class="container">
+            <div class="section-title animate">
+                <h2>6 couleurs disponibles</h2>
+                <p>Choisissez la couleur qui vous correspond le mieux</p>
+            </div>
+            <div class="couleurs-container">
+                <div class="couleur-card animate">
+                    <div class="couleur-visuel couleur-rouge">
+                        <img src="https://images.unsplash.com/photo-1565538420870-da08ff96a207?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Porte-clés rouge">
+                    </div>
+                    <div class="couleur-nom">Rouge vif</div>
+                    <p>Éclatant et facile à repérer</p>
+                </div>
+                <div class="couleur-card animate delay-1">
+                    <div class="couleur-visuel couleur-blanc">
+                        <img src="https://images.unsplash.com/photo-1586105251261-72a756497a11?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Porte-clés blanc">
+                    </div>
+                    <div class="couleur-nom">Blanc pur</div>
+                    <p>Élégant et discret</p>
+                </div>
+                <div class="couleur-card animate delay-2">
+                    <div class="couleur-visuel couleur-noir">
+                        <img src="https://images.unsplash.com/photo-1594736797933-d0d64d1fe48a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Porte-clés noir">
+                    </div>
+                    <div class="couleur-nom">Noir élégant</div>
+                    <p>Sophistiqué et intemporel</p>
+                </div>
+                <div class="couleur-card animate">
+                    <div class="couleur-visuel couleur-gris">
+                        <img src="https://images.unsplash.com/photo-1586105251261-72a756497a11?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Porte-clés gris">
+                    </div>
+                    <div class="couleur-nom">Gris moderne</div>
+                    <p>Contemporain et polyvalent</p>
+                </div>
+                <div class="couleur-card animate delay-1">
+                    <div class="couleur-visuel couleur-jaune">
+                        <img src="https://images.unsplash.com/photo-1565538420870-da08ff96a207?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Porte-clés jaune">
+                    </div>
+                    <div class="couleur-nom">Jaune énergique</div>
+                    <p>Joyeuх et visible</p>
+                </div>
+                <div class="couleur-card animate delay-2">
+                    <div class="couleur-visuel couleur-bleu">
+                        <img src="https://images.unsplash.com/photo-1586105251261-72a756497a11?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Porte-clés bleu">
+                    </div>
+                    <div class="couleur-nom">Bleu serein</div>
+                    <p>Apaisant et fiable</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produit -->
+    <section class="section-padding" id="produit">
+        <div class="container">
+            <div class="produit-details">
+                <div class="produit-image animate">
+                    <img src="https://images.unsplash.com/photo-1586105251261-72a756497a11?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Porte-clés RetrouvMe détaillé">
+                    <div class="produit-badge">99 DH</div>
+                </div>
+                <div class="produit-info animate delay-1">
+                    <h2>RetrouvMe - La tranquillité d'esprit à portée de main</h2>
+                    <p>RetrouvMe est bien plus qu'un simple porte-clés. C'est une solution innovante pour protéger vos objets les plus précieux contre la perte. Compact, résistant et incroyablement utile.</p>
+                    
+                    <div class="prix">
+                        <div class="prix-actuel">99 DH</div>
+                        <div class="prix-info">Prix unique, pas d'abonnement</div>
+                    </div>
+                    
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> <strong>QR code unique</strong> lié à votre numéro de téléphone</li>
+                        <li><i class="fas fa-check"></i> <strong>Surface adhésive puissante</strong> qui colle sur presque toutes les surfaces</li>
+                        <li><i class="fas fa-check"></i> <strong>Résistant à l'eau</strong> et aux chocs (IP67)</li>
+                        <li><i class="fas fa-check"></i> <strong>Design discret</strong> et élégant</li>
+                        <li><i class="fas fa-check"></i> <strong>Compatible</strong> avec tous les smartphones</li>
+                        <li><i class="fas fa-check"></i> <strong>Aucun abonnement</strong> requis, fonctionne à vie</li>
+                    </ul>
+                    
+                    <a href="#acheter" class="btn">Choisir ma couleur</a>
+                </div>
+            </div>
+            
+            <!-- QR Code Demo -->
+            <div class="qr-demo animate delay-2">
+                <h3>Comment fonctionne le QR code ?</h3>
+                <p>Le QR code de RetrouvMe est spécialement conçu pour être scanné facilement et composer automatiquement votre numéro de téléphone.</p>
+                
+                <div class="qr-container">
+                    <div class="qr-code">
+                        <div class="qr-logo">RM</div>
+                    </div>
+                    <div class="qr-text">
+                        <h4>Un système simple et efficace</h4>
+                        <ul>
+                            <li><i class="fas fa-shield-alt"></i> <strong>Protection de la vie privée</strong> : Votre numéro n'est pas visible directement</li>
+                            <li><i class="fas fa-bolt"></i> <strong>Action immédiate</strong> : Le scan compose directement votre numéro</li>
+                            <li><i class="fas fa-globe"></i> <strong>Universalité</strong> : Fonctionne avec n'importe quelle application de scan QR</li>
+                            <li><i class="fas fa-sync-alt"></i> <strong>Mise à jour gratuite</strong> : Changez votre numéro si nécessaire</li>
+                        </ul>
+                        <p>Lorsqu'une personne trouve votre objet, elle scanne le QR code avec son smartphone. L'appareil reconnaît qu'il s'agit d'un numéro de téléphone et propose directement de l'appeler. C'est aussi simple que ça !</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta section-padding" id="acheter">
+        <div class="container">
+            <div class="cta-content animate">
+                <h2>Ne perdez plus jamais vos objets</h2>
+                <p>Commandez RetrouvMe aujourd'hui et profitez de la tranquillité d'esprit. Plus de stress lié aux objets perdus, plus de temps perdu à chercher vos clés.</p>
+                
+                <div class="prix-cta">99 DH</div>
+                
+                <a href="#" class="btn" id="commanderBtn">Commander maintenant</a>
+                
+                <p style="margin-top: 30px; font-size: 1rem;">Livraison gratuite au Maroc • Paiement sécurisé • Garantie 1 an</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">Retrouv<span>Me</span></div>
+                    <p>RetrouvMe est une solution innovante pour protéger vos objets contre la perte. Simple, efficace et discret.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="#accueil"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                        <li><a href="#fonctionnement"><i class="fas fa-chevron-right"></i> Fonctionnement</a></li>
+                        <li><a href="#couleurs"><i class="fas fa-chevron-right"></i> Couleurs</a></li>
+                        <li><a href="#produit"><i class="fas fa-chevron-right"></i> Le Produit</a></li>
+                        <li><a href="#acheter"><i class="fas fa-chevron-right"></i> Acheter</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Casablanca, Maroc</a></li>
+                        <li><a href="tel:+212522123456"><i class="fas fa-phone"></i> +212 5 22 12 34 56</a></li>
+                        <li><a href="mailto:contact@retrouvme.com"><i class="fas fa-envelope"></i> contact@retrouvme.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Lundi - Vendredi: 9h-18h</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 RetrouvMe. Tous droits réservés. | Conçu avec <i class="fas fa-heart" style="color: #e74c3c;"></i> au Maroc</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const nav = document.querySelector('nav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+            mobileMenuBtn.innerHTML = nav.style.display === 'block' 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Fermer le menu mobile en cliquant sur un lien
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    nav.style.display = 'none';
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+        
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.hero-content, .hero-image, .section-title, .step, .couleur-card, .produit-image, .produit-info, .qr-demo, .cta-content').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.15)';
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                header.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+                header.style.backgroundColor = 'var(--blanc)';
+            }
+        });
+        
+        // Simulation de commande
+        document.getElementById('commanderBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Créer une modal de commande
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0,0,0,0.85);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 2000;
+                padding: 20px;
+            `;
+            
+            modal.innerHTML = `
+                <div style="background-color: white; padding: 40px; border-radius: 20px; max-width: 500px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.3); position: relative;">
+                    <button id="closeModal" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; color: #999; cursor: pointer;">&times;</button>
+                    
+                    <h2 style="color: var(--noir); margin-bottom: 25px; font-size: 2rem;">Commander RetrouvMe</h2>
+                    
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: var(--noir); margin-bottom: 15px; font-size: 1.3rem;">Choisissez votre couleur :</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+                            <div style="display: flex; align-items: center; margin-right: 15px;">
+                                <input type="radio" id="rouge" name="couleur" value="rouge" checked>
+                                <label for="rouge" style="margin-left: 8px; display: flex; align-items: center;">
+                                    <div style="width: 20px; height: 20px; background-color: var(--rouge); border-radius: 50%; margin-right: 8px;"></div>
+                                    Rouge
+                                </label>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-right: 15px;">
+                                <input type="radio" id="blanc" name="couleur" value="blanc">
+                                <label for="blanc" style="margin-left: 8px; display: flex; align-items: center;">
+                                    <div style="width: 20px; height: 20px; background-color: var(--blanc); border-radius: 50%; margin-right: 8px; border: 1px solid #ddd;"></div>
+                                    Blanc
+                                </label>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-right: 15px;">
+                                <input type="radio" id="noir" name="couleur" value="noir">
+                                <label for="noir" style="margin-left: 8px; display: flex; align-items: center;">
+                                    <div style="width: 20px; height: 20px; background-color: var(--noir); border-radius: 50%; margin-right: 8px;"></div>
+                                    Noir
+                                </label>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-right: 15px;">
+                                <input type="radio" id="gris" name="couleur" value="gris">
+                                <label for="gris" style="margin-left: 8px; display: flex; align-items: center;">
+                                    <div style="width: 20px; height: 20px; background-color: var(--gris); border-radius: 50%; margin-right: 8px;"></div>
+                                    Gris
+                                </label>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-right: 15px;">
+                                <input type="radio" id="jaune" name="couleur" value="jaune">
+                                <label for="jaune" style="margin-left: 8px; display: flex; align-items: center;">
+                                    <div style="width: 20px; height: 20px; background-color: var(--jaune); border-radius: 50%; margin-right: 8px;"></div>
+                                    Jaune
+                                </label>
+                            </div>
+                            <div style="display: flex; align-items: center;">
+                                <input type="radio" id="bleu" name="couleur" value="bleu">
+                                <label for="bleu" style="margin-left: 8px; display: flex; align-items: center;">
+                                    <div style="width: 20px; height: 20px; background-color: var(--bleu); border-radius: 50%; margin-right: 8px;"></div>
+                                    Bleu
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 30px;">
+                        <h3 style="color: var(--noir); margin-bottom: 15px; font-size: 1.3rem;">Prix total : <span style="color: var(--rouge); font-size: 1.8rem;">99 DH</span></h3>
+                        <p style="color: var(--gris); font-size: 0.95rem;">Livraison gratuite incluse • Paiement sécurisé</p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px;">
+                        <button id="confirmOrder" style="flex: 1; padding: 15px; background-color: var(--rouge); color: white; border: none; border-radius: 10px; font-weight: 600; font-size: 1.1rem; cursor: pointer; transition: all 0.3s ease;">Confirmer la commande</button>
+                        <button id="cancelOrder" style="flex: 1; padding: 15px; background-color: #f1f1f1; color: var(--noir); border: none; border-radius: 10px; font-weight: 600; font-size: 1.1rem; cursor: pointer; transition: all 0.3s ease;">Annuler</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Fermer la modal
+            document.getElementById('closeModal').addEventListener('click', () => {
+                document.body.removeChild(modal);
+            });
+            
+            document.getElementById('cancelOrder').addEventListener('click', () => {
+                document.body.removeChild(modal);
+            });
+            
+            // Confirmer la commande
+            document.getElementById('confirmOrder').addEventListener('click', () => {
+                const couleur = document.querySelector('input[name="couleur"]:checked').value;
+                alert(`Commande confirmée ! Vous avez choisi la couleur ${couleur}. Vous serez redirigé vers la page de paiement sécurisé. Merci pour votre confiance !`);
+                document.body.removeChild(modal);
+            });
+            
+            // Fermer en cliquant à l'extérieur
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+        });
+        
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
